@@ -20,7 +20,7 @@ def prepare(args):
     if out.exists(): raise FileExistsError(out)
     with tempfile.TemporaryDirectory() as tmp:
         work=P(tmp); bundle=work/"design-skills-offline"; bundle.mkdir()
-        for name in ("kit.py","runtime.py","README.md","requirements"):
+        for name in ("kit.py","runtime.py","README.md","INTERNAL_AGENT.md","requirements"):
             p=ROOT/name
             if p.is_dir(): shutil.copytree(p,bundle/name)
             elif p.is_file(): shutil.copy2(p,bundle/name)
@@ -39,7 +39,7 @@ def prepare(args):
                     stage=work/"ui-stage"; stage.mkdir()
                     npm=shutil.which("npx.cmd") or shutil.which("npx")
                     if not npm: raise RuntimeError("npx required on preparation PC")
-                    subprocess.run([npm,"--yes","ui-ux-pro-max-cli@"+args.ui_cli_version,"init","--ai","codex"],cwd=stage,check=True)
+                    subprocess.run([npm,"--yes","ui-ux-pro-max-cli@"+args.ui_cli_version,"init","--ai","universal"],cwd=stage,check=True)
                     source=stage/".agents"/"skills"/"ui-ux-pro-max"
                 dirs=[source]
             elif (repo/"SKILL.md").is_file(): dirs=[repo]
@@ -68,7 +68,8 @@ def prepare(args):
     print(out,sha(out))
 def install(args):
     verify()
-    base=P(args.target).expanduser().resolve() if args.target else P.home()/{"codex":".agents","claude":".claude","hermes":".hermes"}[args.agent]/"skills"
+    base=P(args.target).expanduser().resolve() if args.target else ROOT.parent/"design-skills-installed"/"skills"
+    if base.is_relative_to(ROOT): raise RuntimeError("Install outside verified bundle")
     tasks=[]; names=set()
     for pack in json.loads((ROOT/"catalog.json").read_text(encoding="utf-8")):
         if args.pack and pack["pack"] not in args.pack: continue
@@ -94,7 +95,7 @@ def main():
     p=argparse.ArgumentParser(); sub=p.add_subparsers(dest="action",required=True)
     a=sub.add_parser("prepare"); a.add_argument("--output",default="design-skills-offline.zip"); a.add_argument("--ui-skill-dir"); a.add_argument("--ui-cli-version",default="latest"); a.add_argument("--with-runtime",action="store_true")
     sub.add_parser("verify")
-    a=sub.add_parser("install"); a.add_argument("--agent",choices=["codex","claude","hermes"],default="hermes"); a.add_argument("--target"); a.add_argument("--pack",choices=REPOS,action="append"); a.add_argument("--dry-run",action="store_true")
+    a=sub.add_parser("install"); a.add_argument("--target"); a.add_argument("--pack",choices=REPOS,action="append"); a.add_argument("--dry-run",action="store_true")
     args=p.parse_args()
     if args.action=="prepare": prepare(args)
     elif args.action=="verify": verify()
