@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "package": "design-skills-offline",
+  "entrypoint": "AGENTS.md",
+  "catalog": "catalog.json",
+  "integrity": "SHA256.json",
+  "skills_root": "packs",
+  "runtime_root": "wheelhouse",
+  "installation": {
+    "agent": "custom",
+    "mode": "offline",
+    "strategy": "native_local_skill_installer",
+    "overwrite": false,
+    "network": false
+  },
+  "runtime_groups": [
+    "engineering",
+    "text-to-cad",
+    "mechanical-ai",
+    "geometry-extra"
+  ],
+  "report": {
+    "skill_status": [
+      "installed",
+      "already_present",
+      "conflict",
+      "blocked",
+      "failed"
+    ],
+    "runtime_status": [
+      "ready",
+      "missing",
+      "incompatible",
+      "failed",
+      "untested"
+    ],
+    "files": [
+      "install-report.json",
+      "install-report.md"
+    ]
+  }
+}
