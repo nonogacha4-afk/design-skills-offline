@@ -1,8 +1,13 @@
-# Design Skills Offline
-사내 LLM 및 자체 에이전트용 독립 스킬 번들 제작 도구. Windows x64 / CPython 3.12는 런타임 빌드 기준이며 특정 에이전트 제품은 필요하지 않다.
+# Design Skills Offline — 사내 에이전트용
 
-**현재 상태:** 수집·설치 스크립트. 원본/바이너리를 실제 수집한 ZIP만 폐쇄망 설치에 사용할 수 있다.
-이 저장소의 Code → Download ZIP은 제작 도구이며 완성된 런타임이 아니다.
+## 사용자는 세 단계만 수행
+1. GitHub Actions의 성공한 Build offline bundle 실행에서 Artifacts ZIP을 받는다. 내부 design-skills-offline.zip을 반입한다.
+2. 사내 에이전트가 접근 가능한 폴더에 압축을 해제한다.
+3. 사내 에이전트에 "이 폴더의 스킬을 설치해: <절대 경로>"라고 요청한다.
+
+에이전트는 AGENTS.md를 진입점으로 bundle.json, catalog.json, SHA256.json을 확인하고 자체 설치 기능으로 설치한다. 설치 결과와 누락 의존성을 보고한다.
+Code → Download ZIP은 제작 도구이며 완성 배포 파일이 아니다.
+실행 환경은 Windows x64 / Python 3.12 기준으로 준비한다. Python 설치본 및 독립 CAD/CAE 프로그램은 별도 반입 필요.
 
 ## 원본
 - mattpocock/skills
@@ -18,7 +23,7 @@ Python 3.12 x64, Git, Node.js LTS 설치 후:
 py -3.12 kit.py prepare --with-runtime
 ```
 생성된 design-skills-offline.zip의 SHA-256을 별도 기록한다. 원본의 commit SHA와 라이선스가 번들에 기록된다.
-UI/UX CLI는 온라인 준비 단계에서만 실행된다. 제3자 코드와 라이선스를 검토한 뒤 실행한다.
+UI/UX CLI는 온라인 준비 단계에서만 실행되며, Codex 형식으로 생성한 일반 SKILL.md 폴더를 사내 에이전트에 등록한다. Codex 자체는 필요 없다. 제3자 코드와 라이선스를 검토한 뒤 실행한다.
 
 ## 폐쇄망 PC
 Python 3.12 x64를 승인된 설치 파일로 설치한다. ZIP을 풀고 내부 폴더로 이동:
