@@ -1,5 +1,8 @@
 name: Build offline bundle
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build.yml']
   workflow_dispatch:
     inputs:
       include_runtime:
@@ -27,7 +30,7 @@ jobs:
           INCLUDE_RUNTIME: ${{ inputs.include_runtime }}
         run: |
           $options = @()
-          if ($env:INCLUDE_RUNTIME -eq 'true') { $options += '--with-runtime' }
+          if ($env:GITHUB_EVENT_NAME -eq 'push' -or $env:INCLUDE_RUNTIME -eq 'true') { $options += '--with-runtime' }
           python kit.py prepare @options
       - name: Verify
         shell: pwsh
@@ -38,5 +41,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: design-skills-offline-windows-x64
-          path: design-skills-offline.zip
+          path: |
+            design-skills-offline.zip
+            design-skills-offline.zip.sha256
+          if-no-files-found: error
           compression-level: 0
