@@ -5,7 +5,7 @@ on:
       include_runtime:
         description: Collect provisional Python wheel groups
         type: boolean
-        default: false
+        default: true
 permissions:
   contents: read
 jobs:
@@ -34,7 +34,7 @@ jobs:
         run: |
           Expand-Archive design-skills-offline.zip -DestinationPath verify
           python verify/design-skills-offline/kit.py verify
-          python verify/design-skills-offline/kit.py install --dry-run
+          python verify/design-skills-offline/kit.py install --target "$env:RUNNER_TEMP/company-agent/skills" --dry-run
       - uses: actions/upload-artifact@v4
         with:
           name: design-skills-offline-windows-x64
