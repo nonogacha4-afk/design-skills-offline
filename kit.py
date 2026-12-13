@@ -20,7 +20,7 @@ def prepare(args):
     if out.exists(): raise FileExistsError(out)
     with tempfile.TemporaryDirectory() as tmp:
         work=P(tmp); bundle=work/"design-skills-offline"; bundle.mkdir()
-        for name in ("kit.py","runtime.py","README.md","INTERNAL_AGENT.md","requirements"):
+        for name in ("kit.py","runtime.py","README.md","INTERNAL_AGENT.md","AGENTS.md","bundle.json","requirements"):
             p=ROOT/name
             if p.is_dir(): shutil.copytree(p,bundle/name)
             elif p.is_file(): shutil.copy2(p,bundle/name)
@@ -39,7 +39,7 @@ def prepare(args):
                     stage=work/"ui-stage"; stage.mkdir()
                     npm=shutil.which("npx.cmd") or shutil.which("npx")
                     if not npm: raise RuntimeError("npx required on preparation PC")
-                    subprocess.run([npm,"--yes","ui-ux-pro-max-cli@"+args.ui_cli_version,"init","--ai","universal"],cwd=stage,check=True)
+                    subprocess.run([npm,"--yes","ui-ux-pro-max-cli@"+args.ui_cli_version,"init","--ai","codex","--offline"],cwd=stage,check=True)
                     source=stage/".agents"/"skills"/"ui-ux-pro-max"
                 dirs=[source]
             elif (repo/"SKILL.md").is_file(): dirs=[repo]
@@ -66,6 +66,7 @@ def prepare(args):
             for p in bundle.rglob("*"):
                 if p.is_file(): z.write(p,p.relative_to(work))
     print(out,sha(out))
+    out.with_suffix(out.suffix+".sha256").write_text(sha(out)+"  "+out.name+"\n",encoding="utf-8")
 def install(args):
     verify()
     base=P(args.target).expanduser().resolve() if args.target else ROOT.parent/"design-skills-installed"/"skills"
