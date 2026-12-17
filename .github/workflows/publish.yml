@@ -1,0 +1,34 @@
+name: Publish public offline ZIP
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retrieve verified build
+        uses: actions/download-artifact@v4
+        with:
+          name: design-skills-offline-windows-x64
+          run-id: '49107150727'
+          github-token: ${{ github.token }}
+          path: dist
+      - name: Verify package checksum
+        working-directory: dist
+        run: sha256sum -c design-skills-offline.zip.sha256
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag=v2.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/design-skills-offline.zip dist/design-skills-offline.zip.sha256 --clobber
+          else
+            gh release create "$tag" dist/design-skills-offline.zip dist/design-skills-offline.zip.sha256 --target 8eabae9084d4decaba5290dca8c2ae130140f8c7 --title "Offline Design Skills v2.0.0" --notes "Windows x64 / CPython 3.12 wheelhouse. Extract ZIP and ask the internal agent to install the skills. Python and standalone CAD/CAE applications are separate prerequisites. Internal agent compatibility has not been tested."
+          fi
