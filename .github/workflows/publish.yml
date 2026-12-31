@@ -15,7 +15,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: design-skills-offline-windows-x64
-          run-id: '49107150727'
+          run-id: '52972191822'
           github-token: ${{ github.token }}
           path: dist
       - name: Verify package checksum
@@ -26,9 +26,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tag=v2.0.0
+          tag=v2.1.0
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" dist/design-skills-offline.zip dist/design-skills-offline.zip.sha256 --clobber
           else
-            gh release create "$tag" dist/design-skills-offline.zip dist/design-skills-offline.zip.sha256 --target 8eabae9084d4decaba5290dca8c2ae130140f8c7 --title "Offline Design Skills v2.0.0" --notes "Windows x64 / CPython 3.12 wheelhouse. Extract ZIP and ask the internal agent to install the skills. Python and standalone CAD/CAE applications are separate prerequisites. Internal agent compatibility has not been tested."
+            gh release create "$tag" dist/design-skills-offline.zip dist/design-skills-offline.zip.sha256 --target 566df73 --title "Offline Design Skills v2.1.0" --notes "Windows x64 / CPython 3.12 offline wheelhouse bundle. Added uv-tools (uv 0.14.0, setuptools, wheel), pinned text-to-cad (cad==0.11.25, build123d==0.13.0, cadquery-ocp-novtk==8.0.1.1.0, ezdxf, lib3mf, threejs-materials, bd-materials), pinned engineering (cadquery==2.8.0, cadquery-ocp==7.9.3.1.1), and passed full offline PIP_NO_INDEX=1 install smoke tests for all 5 groups."
           fi
