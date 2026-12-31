@@ -6,6 +6,7 @@
   "integrity": "SHA256.json",
   "skills_root": "packs",
   "runtime_root": "wheelhouse",
+  "vendor_root": "vendor",
   "installation": {
     "agent": "custom",
     "mode": "offline",

@@ -48,6 +48,11 @@ jobs:
           & "$rt/text-to-cad/Scripts/python.exe" -c "import cad, build123d, ezdxf, lib3mf; print('text-to-cad imports OK')"
           & "$rt/engineering/Scripts/python.exe" -c "import cadquery, numpy, scipy, pint, CoolProp, pypdf; print('engineering imports OK')"
           & "$rt/geometry-extra/Scripts/python.exe" -c "import build123d, ezdxf, trimesh, reportlab; print('geometry-extra imports OK')"
+          foreach ($f in @('build/three.module.js','examples/jsm/controls/OrbitControls.js','examples/jsm/loaders/GLTFLoader.js','examples/jsm/loaders/STLLoader.js','examples/jsm/environments/RoomEnvironment.js')) {
+            if (-not (Test-Path "verify/design-skills-offline/vendor/three/$f")) { throw "Missing offline three.js file: $f" }
+          }
+          if (-not (Test-Path "verify/design-skills-offline/packs/threejs/threejs-cad-viewer/SKILL.md")) { throw "Missing threejs-cad-viewer skill" }
+          Write-Host "Offline Three.js vendor + skills OK"
       - uses: actions/upload-artifact@v4
         with:
           name: design-skills-offline-windows-x64

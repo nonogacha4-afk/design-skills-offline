@@ -16,6 +16,7 @@ Code → Download ZIP은 제작 도구이며 완성 배포 파일이 아니다.
 - BaratiLab/mechanical-engineering-skills
 - earthtojake/text-to-cad
 - almightyshui/Mechanical-AI-Skill (Community)
+- offline `three@0.188.0` (`vendor/three/`) + Three.js 스킬(`threejs-cad-viewer`, `threejs-aaa-graphics-builder`, `threejs-debug-profiler`, `threejs-game-ui-designer`)
 
 ## 인터넷 연결 Windows PC에서 준비
 Python 3.12 x64, Git, Node.js LTS 설치 후:
