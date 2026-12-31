@@ -15,7 +15,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: design-skills-offline-windows-x64
-          run-id: '52972191822'
+          run-id: '52977767797'
           github-token: ${{ github.token }}
           path: dist
       - name: Verify package checksum
@@ -26,9 +26,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tag=v2.1.0
+          tag=v2.2.0
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" dist/design-skills-offline.zip dist/design-skills-offline.zip.sha256 --clobber
           else
-            gh release create "$tag" dist/design-skills-offline.zip dist/design-skills-offline.zip.sha256 --target 566df73655d339e6ca8fb6a487d627d2d13d3929 --title "Offline Design Skills v2.1.0" --notes "Windows x64 / CPython 3.12 offline wheelhouse bundle. Added uv-tools (uv 0.14.0, setuptools, wheel), pinned text-to-cad (cad==0.11.25, build123d==0.13.0, cadquery-ocp-novtk==8.0.1.1.0, ezdxf, lib3mf, threejs-materials, bd-materials), pinned engineering (cadquery==2.8.0, cadquery-ocp==7.9.3.1.1), and passed full offline PIP_NO_INDEX=1 install smoke tests for all 5 groups."
+            gh release create "$tag" dist/design-skills-offline.zip dist/design-skills-offline.zip.sha256 --target 16dc645 --title "Offline Design Skills v2.2.0" --notes "Windows x64 / CPython 3.12 fully offline bundle with zero-CDN Three.js v0.188.0 vendor assets (vendor/three/), 4 Three.js skills (threejs-cad-viewer, threejs-aaa-graphics-builder, threejs-debug-profiler, threejs-game-ui-designer), uv-tools (uv 0.14.0), pinned text-to-cad (cad==0.11.25, build123d==0.13.0, cadquery-ocp-novtk==8.0.1.1.0), and pinned engineering (cadquery==2.8.0, cadquery-ocp==7.9.3.1.1). All 5 wheel groups passed offline PIP_NO_INDEX=1 install smoke tests."
           fi
