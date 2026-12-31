@@ -1,7 +1,7 @@
 import argparse, hashlib, json, os, platform, subprocess, sys, venv
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-GROUPS=("engineering","text-to-cad","mechanical-ai","geometry-extra")
+GROUPS=("uv-tools","engineering","text-to-cad","mechanical-ai","geometry-extra")
 def sha(p):
     with p.open("rb") as f: return hashlib.file_digest(f,"sha256").hexdigest()
 def host():

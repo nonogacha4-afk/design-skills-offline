@@ -13,9 +13,11 @@
 - catalog.json은 패키지, 원본 커밋, 개별 스킬 이름을 제공합니다. 기존 설치를 덮어쓰지 않습니다.
 
 ## 3. 실행 환경
+`python runtime.py install uv-tools --env-root D:/CompanyAgent/runtime`
+`python runtime.py install text-to-cad --env-root D:/CompanyAgent/runtime`
 `python runtime.py install engineering --env-root D:/CompanyAgent/runtime`
-다른 그룹: text-to-cad, mechanical-ai, geometry-extra.
-그룹별 실행 파일(Windows: runtime/<그룹>/Scripts/python.exe 및 cad.exe)을 에이전트의 명령 실행 도구에 지정합니다. wheelhouse를 포함해 빌드했을 때만 가능합니다.
+다른 그룹: mechanical-ai, geometry-extra.
+그룹별 실행 파일(Windows: runtime/<그룹>/Scripts/uv.exe, cad.exe, python.exe)을 에이전트의 명령 실행 도구에 지정합니다. wheelhouse를 포함해 빌드했을 때만 가능합니다.
 Python 설치 파일, FreeCAD/CalculiX/Gmsh 등 별도 프로그램은 승인된 오프라인 설치본이 필요합니다.
 에이전트가 파일 접근만 가능하고 Python/CLI 실행 기능이 없다면 계산, CAD 및 CAE 기능은 사용할 수 없습니다.
 

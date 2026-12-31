@@ -58,7 +58,7 @@ def prepare(args):
             catalog.append({"pack":key,"repository":remote,"commit":commit,"skills":entries})
         (bundle/"catalog.json").write_text(json.dumps(catalog,indent=2),encoding="utf-8")
         if args.with_runtime:
-            for group in ("engineering","text-to-cad","mechanical-ai","geometry-extra"):
+            for group in ("uv-tools","engineering","text-to-cad","mechanical-ai","geometry-extra"):
                 subprocess.run([sys.executable,str(bundle/"runtime.py"),"collect",group],check=True)
         hashes={p.relative_to(bundle).as_posix():sha(p) for p in bundle.rglob("*") if p.is_file()}
         (bundle/"SHA256.json").write_text(json.dumps(hashes,indent=2),encoding="utf-8")

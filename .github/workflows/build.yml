@@ -38,6 +38,16 @@ jobs:
           Expand-Archive design-skills-offline.zip -DestinationPath verify
           python verify/design-skills-offline/kit.py verify
           python verify/design-skills-offline/kit.py install --target "$env:RUNNER_TEMP/company-agent/skills" --dry-run
+          $rt = "$env:RUNNER_TEMP/company-agent/runtime"
+          foreach ($g in @('uv-tools','engineering','text-to-cad','mechanical-ai','geometry-extra')) {
+            Write-Host "=== Offline install smoke test: $g ==="
+            python verify/design-skills-offline/runtime.py install $g --env-root $rt
+          }
+          & "$rt/uv-tools/Scripts/uv.exe" --version
+          & "$rt/text-to-cad/Scripts/cad.exe" --version
+          & "$rt/text-to-cad/Scripts/python.exe" -c "import cad, build123d, ezdxf, lib3mf; print('text-to-cad imports OK')"
+          & "$rt/engineering/Scripts/python.exe" -c "import cadquery, numpy, scipy, pint, CoolProp, pypdf; print('engineering imports OK')"
+          & "$rt/geometry-extra/Scripts/python.exe" -c "import build123d, ezdxf, trimesh, reportlab; print('geometry-extra imports OK')"
       - uses: actions/upload-artifact@v4
         with:
           name: design-skills-offline-windows-x64
