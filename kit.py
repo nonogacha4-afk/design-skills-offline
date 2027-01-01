@@ -94,7 +94,7 @@ def prepare(args):
                 raise RuntimeError("Missing required three.js asset: "+rel)
         (three_dst/"VERSION.txt").write_text(THREE_VERSION+"\n",encoding="utf-8")
         if args.with_runtime:
-            for group in ("uv-tools","engineering","text-to-cad","mechanical-ai","geometry-extra"):
+            for group in ("uv-tools","engineering","text-to-cad","mechanical-ai","geometry-extra","fea"):
                 subprocess.run([sys.executable,str(bundle/"runtime.py"),"collect",group],check=True)
         hashes={p.relative_to(bundle).as_posix():sha(p) for p in bundle.rglob("*") if p.is_file()}
         (bundle/"SHA256.json").write_text(json.dumps(hashes,indent=2),encoding="utf-8")

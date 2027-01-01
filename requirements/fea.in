@@ -1,0 +1,4 @@
+gmsh==5.0.0
+scikit-fem==13.1.0
+meshio==5.3.5
+matplotlib==3.11.2

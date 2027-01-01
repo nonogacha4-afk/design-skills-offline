@@ -35,6 +35,7 @@ py -3.12 kit.py install --target D:/CompanyAgent/skills
 py -3.12 runtime.py install uv-tools --env-root D:/CompanyAgent/runtime
 py -3.12 runtime.py install text-to-cad --env-root D:/CompanyAgent/runtime
 py -3.12 runtime.py install engineering --env-root D:/CompanyAgent/runtime
+py -3.12 runtime.py install fea --env-root D:/CompanyAgent/runtime
 ```
 위 경로는 예시다. `uv-tools`는 `uv`, `setuptools`, `wheel` 오프라인 휠을 포함하며, `text-to-cad`는 로컬 검증 버전(`cad==0.11.25`, `build123d==0.13.0`, `cadquery-ocp-novtk==8.0.1.1.0`, `ezdxf`, `lib3mf`, `threejs-materials`, `bd-materials`)으로 고정되어 있다. `engineering`은 `cadquery==2.8.0` + `cadquery-ocp==7.9.3.1.1` 호환 조합으로 고정되어 있다. 사내 에이전트가 직접 설치할 경우 packs/ 아래 SKILL.md가 포함된 폴더 전체를 등록한다. --target 생략 시 번들 외부의 design-skills-installed/skills로 복사한다. [사내 에이전트 통합 가이드](INTERNAL_AGENT.md)
 개별 패키지: --pack mechanical-engineering (반복 가능).

@@ -19,7 +19,8 @@
     "engineering",
     "text-to-cad",
     "mechanical-ai",
-    "geometry-extra"
+    "geometry-extra",
+    "fea"
   ],
   "report": {
     "skill_status": [
