@@ -53,6 +53,7 @@ jobs:
             if (-not (Test-Path "verify/design-skills-offline/vendor/three/$f")) { throw "Missing offline three.js file: $f" }
           }
           if (-not (Test-Path "verify/design-skills-offline/packs/threejs/threejs-cad-viewer/SKILL.md")) { throw "Missing threejs-cad-viewer skill" }
+          if (-not (Test-Path "verify/design-skills-offline/packs/threejs/design-intake-wizard/SKILL.md")) { throw "Missing design-intake-wizard skill" }
           Write-Host "Offline Three.js vendor + skills OK"
       - uses: actions/upload-artifact@v4
         with:
