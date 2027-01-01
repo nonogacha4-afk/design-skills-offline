@@ -15,7 +15,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: design-skills-offline-windows-x64
-          run-id: '52977767797'
+          run-id: '53138598165'
           github-token: ${{ github.token }}
           path: dist
       - name: Verify package checksum
@@ -26,9 +26,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tag=v2.2.0
+          tag=v2.3.0
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" dist/design-skills-offline.zip dist/design-skills-offline.zip.sha256 --clobber
           else
-            gh release create "$tag" dist/design-skills-offline.zip dist/design-skills-offline.zip.sha256 --target 16dc645 --title "Offline Design Skills v2.2.0" --notes "Windows x64 / CPython 3.12 fully offline bundle with zero-CDN Three.js v0.188.0 vendor assets (vendor/three/), 4 Three.js skills (threejs-cad-viewer, threejs-aaa-graphics-builder, threejs-debug-profiler, threejs-game-ui-designer), uv-tools (uv 0.14.0), pinned text-to-cad (cad==0.11.25, build123d==0.13.0, cadquery-ocp-novtk==8.0.1.1.0), and pinned engineering (cadquery==2.8.0, cadquery-ocp==7.9.3.1.1). All 5 wheel groups passed offline PIP_NO_INDEX=1 install smoke tests."
+            gh release create "$tag" dist/design-skills-offline.zip dist/design-skills-offline.zip.sha256 --target 1a80372 --title "Offline Design Skills v2.3.0" --notes "Windows x64 / CPython 3.12 fully offline bundle. Added fea group (gmsh==5.0.0, scikit-fem==13.1.0, meshio==5.3.5, matplotlib==3.11.2), zero-CDN Three.js v0.188.0 (vendor/three/), 4 Three.js skills, uv-tools (uv 0.14.0), pinned text-to-cad, and pinned engineering. All 6 wheel groups passed offline PIP_NO_INDEX=1 install smoke tests."
           fi
